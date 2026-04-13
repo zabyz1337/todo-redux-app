@@ -14,7 +14,7 @@ function TodoForm() {
     dispatch(
       addTodo({
         id: Date.now(),
-        text: text,
+        text,
         completed: false,
       }),
     );
@@ -23,18 +23,17 @@ function TodoForm() {
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      style={{ display: "flex", gap: "10px", marginBottom: "20px" }}
-    >
+    <form className="todo-form" onSubmit={handleSubmit}>
       <input
+        className="todo-input"
         type="text"
-        placeholder="Enter todo..."
+        placeholder="Enter new todo..."
         value={text}
         onChange={(e) => setText(e.target.value)}
-        style={{ flex: 1, padding: "10px" }}
       />
-      <button type="submit">Add</button>
+      <button className="add-btn" type="submit">
+        Add Todo
+      </button>
     </form>
   );
 }

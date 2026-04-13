@@ -1,17 +1,18 @@
+import "./App.css";
 import TodoForm from "./components/TodoForm";
 import TodoList from "./components/TodoList";
 
 function App() {
   return (
-    <div
-      style={{
-        maxWidth: "500px",
-        margin: "40px auto",
-        fontFamily: "Arial, sans-serif",
-      }}
-    >
-      <TodoForm />
-      <TodoList />
+    <div className="app">
+      <div className="todo-container">
+        <div className="todo-header">
+          <h1>Todo List</h1>
+        </div>
+
+        <TodoForm />
+        <TodoList />
+      </div>
     </div>
   );
 }

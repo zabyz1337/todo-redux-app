@@ -5,11 +5,15 @@ function TodoList() {
   const todos = useSelector((state) => state.todos);
 
   return (
-    <div>
+    <div className="todo-list-wrapper">
       {todos.length === 0 ? (
-        <p>No todos yet</p>
+        <p className="empty-message">No tasks yet. Add your first todo.</p>
       ) : (
-        todos.map((todo) => <TodoItem key={todo.id} todo={todo} />)
+        <div className="todo-list">
+          {todos.map((todo) => (
+            <TodoItem key={todo.id} todo={todo} />
+          ))}
+        </div>
       )}
     </div>
   );
