@@ -23,12 +23,16 @@ function TodoForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form
+      onSubmit={handleSubmit}
+      style={{ display: "flex", gap: "10px", marginBottom: "20px" }}
+    >
       <input
         type="text"
         placeholder="Enter todo..."
         value={text}
         onChange={(e) => setText(e.target.value)}
+        style={{ flex: 1, padding: "10px" }}
       />
       <button type="submit">Add</button>
     </form>

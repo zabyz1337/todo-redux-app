@@ -5,13 +5,22 @@ function TodoItem({ todo }) {
   const dispatch = useDispatch();
 
   return (
-    <div>
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        padding: "10px",
+        border: "1px solid #ccc",
+        marginBottom: "10px",
+        borderRadius: "8px",
+      }}
+    >
       <span
         onClick={() => dispatch(toggleTodo(todo.id))}
         style={{
           textDecoration: todo.completed ? "line-through" : "none",
           cursor: "pointer",
-          marginRight: "10px",
         }}
       >
         {todo.text}
