@@ -1,38 +1,25 @@
-import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { addTodo } from "../redux/todosSlice";
+import { toggleTodo, deleteTodo } from "../redux/todosSlice";
 
-function TodoForm() {
-  const [text, setText] = useState("");
+function TodoItem({ todo }) {
   const dispatch = useDispatch();
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    if (!text.trim()) return;
-
-    dispatch(
-      addTodo({
-        id: Date.now(),
-        text: text,
-        completed: false,
-      }),
-    );
-
-    setText("");
-  };
-
   return (
-    <form onSubmit={handleSubmit}>
-      <input
-        type="text"
-        placeholder="Enter todo..."
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-      />
-      <button type="submit">Add</button>
-    </form>
+    <div>
+      <span
+        onClick={() => dispatch(toggleTodo(todo.id))}
+        style={{
+          textDecoration: todo.completed ? "line-through" : "none",
+          cursor: "pointer",
+          marginRight: "10px",
+        }}
+      >
+        {todo.text}
+      </span>
+
+      <button onClick={() => dispatch(deleteTodo(todo.id))}>Delete</button>
+    </div>
   );
 }
 
-export default TodoForm;
+export default TodoItem;
